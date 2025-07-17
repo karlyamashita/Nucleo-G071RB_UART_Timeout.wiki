@@ -3,11 +3,11 @@ Welcome to the Nucleo-G071RB_UART_Timeout wiki!
 This project will show you how to use the TimerCallback driver to start a timer when you send a message to another UART device. If the device doesn't respond within a designated time, then the callback is called. In the callback `UART_ResponseFailed`, the user can do whatever is necessary for their needs. But for this demo, I'm just writing a failed message.
 
 * The Blue push button has debounce routine before it sends an inquiry `are you there?`. 
-   * A timer is started to count down 5000ms.
+   * At the same time, a timer is started to count down from 5.
 * I'm using Docklight to receive the message `are you there?` which I am looking for that message in the receive sequence. If I get a match, I will send `hello` back. 
-   * The STM32 will receive the `hello` and stop the count down timer.
+   * The STM32 will receive the `hello` and stop the count down timer. It'll reply with a `Good` message.
 * If you uncheck the `Receive Sequence` checkbox then no response is sent. 
-   * At this point, the STM32 will print a count down and if reaches 0, will print `Failed to  get reply`.
+   * At this point, the STM32 will start printing a count down and if reaches 0, will print `Failed to  get reply`.
 
 
 ***
