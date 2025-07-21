@@ -1,6 +1,6 @@
 Welcome to the Nucleo-G071RB_UART_Timeout wiki!
 
-This project will show you how to use the TimerCallback driver to start a timer when you send a message to another UART device. If the device doesn't respond within a designated time, then the callback is called. In the callback `UART_ResponseFailed`, the user can do whatever is necessary for their needs. But for this demo, I'm just writing a failed message. This is non-blocking so you can do other tasks while waiting for a reply.
+This project will show you how to use the TimerCallback driver to start a timer when you send a message to another UART device. If the device doesn't respond within a designated time, then the callback is called. In the callback `UART_ResponseFailed`, the user can do whatever is necessary for their needs. But for this demo, I'm just writing a failed message. This is non-blocking so you can do other tasks while waiting for a reply. This was ported from a TI project but can be used on many other microcontrollers.
 
 * The Blue push button has debounce routine before it sends an inquiry `are you there?`. 
    * At the same time, a timer is started to count down from 5.
